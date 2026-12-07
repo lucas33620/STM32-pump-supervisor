@@ -1,8 +1,8 @@
 # CAN message table
 
-## Sumarize
+## Summary
 
-- 4 message send periodically
+- 3 periodic/status messages in V1.0.0; SYSTEM_METRICS reserved for a future release
 
 - 2 command/respond message
 
@@ -24,10 +24,10 @@
 
 | CAN ID | Name           | Direction | Period / Trigger                                   | Purpose                                          |
 | ------ | -------------- | --------- | -------------------------------------------------- | ------------------------------------------------ |
-| 0x180  | HEATBEAT       | TX        | Every 500 ms                                       | Reports global system liveness                   |
+| 0x180  | HEARTBEAT       | TX        | Every 500 ms                                       | Reports global system liveness                   |
 | 0x181  | THERMAL_STATUS | TX        | Every 500 ms                                       | Reports temperature and actuator status          |
 | 0x182  | FAULT_STATUS   | TX        | Every 500 ms when fault active and on fault change | Reports active fault summary                     |
-| 0x183  | SYSTEM_METRIC  | TX        | Every 1s                                           | Reports supervision and runtime health data      |
+| 0x183  | SYSTEM_METRICS | TX        | Reserved — post V1.0.0                                           | Reports supervision and runtime health data      |
 | 0x280  | DIAG_COMMAND   | RX        | On request                                         | Receives diagnostic and fault injection commands |
 | 0x281  | DIAG_RESPONSE  | Tx        | On request / event                                 | Returns command result or snapshot               |
 
@@ -116,7 +116,7 @@ Reports the currently active fault summary.
 
 - 6 = F006 Invalid diagnostic command
 
-### Fault flags (byte 4)
+### Fault flags (byte 3)
 
 - bit 0 : Fault present
 
@@ -130,17 +130,15 @@ Reports the currently active fault summary.
 
 ## SYSTEM_METRICS (0x183)
 
+### Status
+
+Reserved for a future release. Not supported in V1.0.0.
+
 ### Purpose
 
 Reports lightweight runtime health and supervision metrics.
 
-| Byte | Signal | Type | Description |
-| ---- | ------ | ---- | ----------- |
-|      |        |      |             |
-|      |        |      |             |
-|      |        |      |             |
-|      |        |      |             |
-|      |        |      |             |
+The payload layout and transmission period will be defined in a future release.
 
 ## DIAG_COMMAND (0x280)
 
@@ -175,9 +173,9 @@ Receives diagnostic requests, fault injection commands, and service actions from
 
 - 0x14 : Inject task supervision fault (F005)
 
-- 0x15 : Inject Task supervision fault (F006)
+- 0x15 : Inject invalid diagnostic command (F006)
 
-- 0x16 : Inject invalid diagnostic command (F007)
+- 0x16 : Reserved
 
 - 0x20 = Clear injected faults / return to nominal test condition
 
@@ -185,7 +183,7 @@ Receives diagnostic requests, fault injection commands, and service actions from
 
 - Valid command shall take 200 ms to respond when applicable
 
-- Invalid frame shall increment the invalide command counter (F007)
+- Invalid or unsupported diagnostic frames shall increment the invalid diagnostic command counter (F006) without changing the actuator state.
 
 ## DIAG_RESPONSE (0x281)
 

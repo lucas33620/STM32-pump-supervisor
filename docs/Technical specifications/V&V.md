@@ -10,7 +10,7 @@
 | FR-012, FR-013         | Fault Injection, CAN Trace Analysis | Faults are reported correctly and critical faults trigger DEGRADED mode.                                      | Developer |
 | FR-014, FR-015         | Fault Injection, Bench Test         | Task supervision and watchdog gating behave according to policy.                                              | Developer |
 | FR-016                 | Bench Test                          | Degraded-mode observability and end-to-end DiagPack CAN scenarios are demonstrated.                           | Developer |
-| NFR-001 to NFR-008     | Inspection, Bench Test, Unit Test   | Architecture, observability, reproducibility, documentation, and testability objectives are met.              | Developer |
+| NFR-001 to NFR-005     | Inspection, Bench Test, Unit Test   | Architecture, observability, reproducibility, documentation, and testability objectives are met.              | Developer |
 
 Possible verification methods:
 
